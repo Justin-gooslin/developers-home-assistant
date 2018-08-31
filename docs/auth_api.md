@@ -3,7 +3,7 @@ title: "Authentication API"
 sidebar_label: API
 ---
 
-This page will describe the steps required for your application to authorize against and integrate with Home Assistant instances.
+This page will describe the steps required for your application to authorize against and integrate with Home Assistant instances. [See a demo](https://hass-auth-demo.glitch.me) powered by our helper lib [home-assistant-js-websocket](https://github.com/home-assistant/home-assistant-js-websocket).
 
 Each user has their own instance of Home Assistant which gives each user control over their own data. However, we also wanted to make it easy for third party developers to create applications that allow users to integrate with Home Assistant. To achieve this, we have adopted the [OAuth 2 specification][oauth2-spec] combined with the [OAuth 2 IndieAuth extension][indieauth-spec] for generating clients.
 
@@ -34,23 +34,23 @@ The authorize url should contain `client_id` and `redirect_uri` as query paramet
 
 ```
 http://your-instance.com/auth/authorize?
-    client_id=ABCDE&
-    redirect_uri=https%3A%2F%2Fexample.com%2Fhass_callback
+    client_id=https%3A%2F%2Fhass-auth-demo.glitch.me&
+    redirect_uri=https%3A%2F%2Fhass-auth-demo.glitch.me%2F%3Fauth_callback%3D1
 ```
 
 Optionally you can also include a `state` parameter, this will be added to the redirect uri. The state is perfect to store the instance url that you are authenticating with. Example:
 
 ```
 http://your-instance.com/auth/authorize?
-    client_id=ABCDE&
-    redirect_uri=https%3A%2F%2Fexample.com%2Fhass_callback&
+    client_id=https%3A%2F%2Fhass-auth-demo.glitch.me&
+    redirect_uri=https%3A%2F%2Fhass-auth-demo.glitch.me%2Fauth_callback&
     state=http%3A%2F%2Fhassio.local%3A8123
 ```
 
 The user will navigate to this link and be presented with instructions to log in and authorize your application. Once authorized, the user will be redirected back to the passed in redirect uri with the authorization code and state as part of the query parameters. Example:
 
 ```
-https://example.com/hass_callback?
+https://hass-auth-demo.glitch.me/auth_callback
     code=12345&
     state=http%3A%2F%2Fhassio.local%3A8123
 ```
@@ -72,7 +72,7 @@ Use the grant type `authorization_code` to retrieve the tokens after a user has 
 ```
 grant_type=authorization_code&
 code=12345&
-client_id=https%3A%2F%2Fwww.home-assistant.io%2Fios
+client_id=https%3A%2F%2Fhass-auth-demo.glitch.me
 ```
 
 The return response will be an access and refresh token:
@@ -104,7 +104,7 @@ Once you have retrieved a refresh token via the grant type `authorization_code`,
 ```
 grant_type=refresh_token&
 refresh_token=IJKLMNOPQRST&
-client_id=https%3A%2F%2Fwww.home-assistant.io%2Fios
+client_id=https%3A%2F%2Fhass-auth-demo.glitch.me
 ```
 
 The return response will be an access token:
